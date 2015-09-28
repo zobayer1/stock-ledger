@@ -17,10 +17,11 @@ public class ThymeleafConfig {
     @Bean
     public ServletContextTemplateResolver templateResolver() {
         ServletContextTemplateResolver resolver = new ServletContextTemplateResolver();
-        resolver.setPrefix("/WEB-INF/views/");
+        resolver.setPrefix("/WEB-INF/html/");
         resolver.setSuffix(".html");
-        resolver.setTemplateMode("XHTML");
+        resolver.setTemplateMode("HTML5");
         resolver.setOrder(1);
+        resolver.setCharacterEncoding("UTF-8");
         return resolver;
     }
 

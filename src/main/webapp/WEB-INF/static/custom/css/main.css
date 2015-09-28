@@ -1,0 +1,10 @@
+.vertical-align {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.vertical-gap {
+    margin-top: 20px;
+}

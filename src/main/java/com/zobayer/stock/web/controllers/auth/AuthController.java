@@ -19,7 +19,7 @@ public class AuthController {
 
     @RequestMapping(value = "/", method = RequestMethod.GET)
     public ModelAndView home() {
-        logger.debug("redirect to home page");
-        return new ModelAndView("index");
+        logger.debug("redirect to index page");
+        return new ModelAndView("home");
     }
 }
