@@ -33,7 +33,7 @@ public class PersistenceConfig {
     public DataSource dataSource() {
         DriverManagerDataSource datasource = new DriverManagerDataSource();
         datasource.setDriverClassName("com.mysql.jdbc.Driver");
-        datasource.setUrl("jdbc:mysql://localhost:3306/stock_ledger");
+        datasource.setUrl("jdbc:mysql://mysqlserver:3306/stock_ledger");
         datasource.setUsername("stockadmin");
         datasource.setPassword("2xHCLTYTc9vaCffb");
         return datasource;
