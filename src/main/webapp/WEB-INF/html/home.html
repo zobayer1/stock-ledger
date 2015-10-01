@@ -16,15 +16,15 @@
                 <div class="navbar-header">
                     <a class="navbar-brand" th:href="@{/}"><strong><i class="glyphicon glyphicon-list-alt"></i> StockLedger</strong></a>
                 </div>
-                <ul class="nav navbar-nav">
-                    <li class="active"><a href="#">Ledger</a></li>
-                    <li><a href="#">Report</a></li>
-                    <li><a href="#">Dashboard</a></li>
+                <ul class="nav navbar-nav" style="margin-left:40px;">
+                    <li class="active"><a href="#" th:text="#{navbar.menu.ledger}"></a></li>
+                    <li><a href="#" th:text="#{navbar.menu.stock}"></a></li>
+                    <li><a href="#" th:text="#{navbar.menu.report}"></a></li>
+                    <li><a href="#" th:text="#{navbar.menu.dashboard}">Dashboard</a></li>
                 </ul>
                 <form class="navbar-form navbar-right" th:action="@{/logout}" method="post">
-                    <p class="form-group" th:inline="text" style="color:white;">[[${#httpServletRequest.remoteUser}]] </p>
                     <div class="form-group" style="margin-right:20px;">
-                        <button type="submit" class="btn btn-primary"><i class="glyphicon glyphicon-off"></i> <span th:text="#{navbar.logout.button}"></span></button>
+                        <button type="submit" class="btn btn-primary"><i class="glyphicon glyphicon-off"></i>&nbsp;&nbsp;<span th:text="#{navbar.logout.button}"></span></button>
                     </div>
                 </form>
             </div>
