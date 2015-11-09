@@ -1,6 +1,5 @@
-# README #
+# STOCK-LEDGER #
 
-Project: STOCK-LEDGER
 This README documents whatever steps are necessary to get the application up and running.
 
 ### Project summery ###
