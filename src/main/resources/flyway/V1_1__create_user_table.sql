@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `username` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
-  `password` varchar(50) NOT NULL,
+  `username` varchar(60) COLLATE utf8_unicode_ci NOT NULL,
+  `password` varchar(60) NOT NULL,
   `full_name` varchar(32) COLLATE utf8_unicode_ci DEFAULT NULL,
   `email` varchar(32) COLLATE utf8_unicode_ci DEFAULT NULL,
   `join_date` timestamp NOT NULL,
@@ -17,4 +17,4 @@ CREATE TABLE IF NOT EXISTS `users` (
 INSERT INTO `users`
   (`id`, `username`, `password`, `full_name`, `email`, `join_date`, `dob`, `sex`, `status`, `privilege`)
 VALUES
-  (NULL, 'admin', PASSWORD('admin1'), 'Administrator', 'admin@stockmarket.com', NOW(), NULL, NULL, 'ACTIVE', 'ADMIN');
+  (NULL, 'admin', '$2a$10$RELTf1MECyLZW.swi/KnzujTUXOelhl1bymYy84GJ5DNxviWpDuni', 'Administrator', 'admin@stock-ledger.com', NOW(), NULL, NULL, 'ACTIVE', 'ADMIN');
