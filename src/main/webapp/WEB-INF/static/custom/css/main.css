@@ -1,25 +1,18 @@
 @font-face {
-    font-family: 'Siyam Rupali', 'Nano Progga';
+    font-family: 'siyam-rupali';
 
     src: url('../fonts/SiyamRupali.eot');
-    src: url('../fonts/nano-progga.eot');
 
-    src: local('Siyam Rupali'),
+    src: local('siyam-rupali'),
             url('../fonts/SiyamRupali.eot')     format('embedded-opentype'),
             url('../fonts/SiyamRupali.woff')    format('woff'),
             url('../fonts/SiyamRupali.ttf')     format('truetype');
-
-    src: local('Nano Progga'),
-            url('../fonts/nano-progga.eot')     format('embedded-opentype'),
-            url('../fonts/nano-progga.svg')     format('svg'),
-            url('../fonts/nano-progga.ttf')     format('truetype'),
-            url('../fonts/nano-progga.woff')    format('woff');
 
     font-style: normal;
 }
 
 body {
-    font-family: 'Siyam Rupali', 'Nano Progga', Fallback, sans-serif;
+    font-family: 'siyam-rupali', Fallback, sans-serif;
 }
 
 @media all {
