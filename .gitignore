@@ -1,39 +1,17 @@
-*.java.hsp
-*.sonarj
-*.sw*
-.DS_Store
-.settings
-.springBeans
-bin
-build.sh
-integration-repo
-ivy-cache
-.log
-spring-test/test-output/
-.gradle
-argfile*
-activemq-data/
+# Created by .ignore support plugin (hsz.mobi)
+### Java template
+#*.class # covered by target
 
-/build
-buildSrc/build
-/spring-*/build
-/src/asciidoc/build
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+#*.jar # covered by target
+*.war
+*.ear
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
 target/
-logs/
-dist/
-build/
-
-# Eclipse artifacts, including WTP generated manifests
-.classpath
-.project
-spring-*/src/main/java/META-INF/MANIFEST.MF
-
-# IDEA artifacts and output dirs
-*.iml
-*.ipr
-*.iws
-.idea
-out
-test-output
-atlassian-ide-plugin.xml
-.gradletasknamecache
+.idea/
