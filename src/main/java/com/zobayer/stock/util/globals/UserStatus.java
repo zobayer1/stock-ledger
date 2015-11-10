@@ -6,5 +6,5 @@ package com.zobayer.stock.util.globals;
  * Time: 3:09 PM
  */
 public enum UserStatus {
-    ACTIVE, BANNED
+    ACTIVE, BANNED, PENDING
 }
