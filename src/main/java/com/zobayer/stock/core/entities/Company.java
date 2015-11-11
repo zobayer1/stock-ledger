@@ -12,33 +12,33 @@ import java.util.Date;
  * Time: 2:53 PM
  */
 @Entity
-@Table(name="COMPANIES")
+@Table(name = "COMPANIES")
 public class Company implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="ID")
+    @Column(name = "ID")
     private Long id;
 
-    @Column(name="COMPANY_NAME")
+    @Column(name = "COMPANY_NAME")
     private String companyName;
 
-    @Column(name="COMPANY_CODE")
+    @Column(name = "COMPANY_CODE")
     private String companyCode;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="COMPANY_STATUS")
+    @Column(name = "COMPANY_STATUS")
     private CompanyStatus companyStatus;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name="CREATE_USER", referencedColumnName="ID")
+    @JoinColumn(name = "CREATE_USER", referencedColumnName = "ID")
     private User createUser;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="CREATE_TIME")
+    @Column(name = "CREATE_TIME")
     private Date createTime;
 
     @Version
-    @Column(name="INTERNAL_VERSION")
+    @Column(name = "INTERNAL_VERSION")
     private Long version;
 
     public Long getId() {

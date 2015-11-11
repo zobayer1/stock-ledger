@@ -14,43 +14,43 @@ import java.util.Date;
  * Time: 1:20 PM
  */
 @Entity
-@Table(name="USERS")
+@Table(name = "USERS")
 public class User implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="ID")
+    @Column(name = "ID")
     private Long id;
 
-    @Column(name="USERNAME")
+    @Column(name = "USERNAME")
     private String username;
 
-    @Column(name="PASSWORD")
+    @Column(name = "PASSWORD")
     private String password;
 
-    @Column(name="full_name")
+    @Column(name = "full_name")
     private String fullName;
 
-    @Column(name="EMAIL")
+    @Column(name = "EMAIL")
     private String email;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="JOIN_DATE")
+    @Column(name = "JOIN_DATE")
     private Date joinDate;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="DOB")
+    @Column(name = "DOB")
     private Date dob;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="SEX")
+    @Column(name = "SEX")
     private Sex sex;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="STATUS")
+    @Column(name = "STATUS")
     private UserStatus status;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="PRIVILEGE")
+    @Column(name = "PRIVILEGE")
     private UserPrivilege privilege;
 
     public Long getId() {

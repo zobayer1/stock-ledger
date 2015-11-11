@@ -1,6 +1,6 @@
 package com.zobayer.stock.core.entities.activities;
 
-import com.zobayer.stock.core.entities.Transaction;
+import com.zobayer.stock.core.entities.*;
 import com.zobayer.stock.util.globals.ActivityAction;
 import com.zobayer.stock.util.globals.TransactionStatus;
 import com.zobayer.stock.util.globals.TransactionType;
@@ -15,83 +15,80 @@ import java.util.Date;
  * Time: 2:59 PM
  */
 @Entity
-@Table(name="ACTIVITY_TRANSACTIONS")
+@Table(name = "ACTIVITY_TRANSACTIONS")
 public class ActivityTransaction implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="ACTIVITY_ID")
+    @Column(name = "ACTIVITY_ID")
     private Long activityId;
 
-    @Column(name="TRANSACTION_ID")
+    @Column(name = "TRANSACTION_ID")
     private Long transactionId;
 
-    @Column(name="TRANSACTION_ACCOUNT")
+    @Column(name = "TRANSACTION_LEDGER")
+    private Long transactionLedger;
+
+    @Column(name = "TRANSACTION_ACCOUNT")
     private Long transactionAccount;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="TRANSACTION_DATE")
+    @Column(name = "TRANSACTION_DATE")
     private Date transactionDate;
 
-    @Column(name="TRANSACTION_AMOUNT")
-    private Double transactionAmount;
-
     @Enumerated(EnumType.STRING)
-    @Column(name="TRANSACTION_TYPE")
+    @Column(name = "TRANSACTION_TYPE")
     private TransactionType transactionType;
 
-    @Column(name="TRANSACTION_DESC")
-    private String transactionDescription;
+    @Column(name = "TRANSACTION_OTHER_DESC")
+    private String transactionOtherDesc;
 
-    @Column(name="SHARE_COUNT")
-    private Long shareCount;
+    @Column(name = "TRANSACTION_OTHER_AMOUNT")
+    private Double transactionOtherAmount;
 
-    @Column(name="SHARE_COMPANY")
-    private Long shareCompany;
+    @Column(name = "TRANSACTION_STOCK_COMPANY")
+    private Long transactionStockCompany;
 
-    @Column(name="TRANSACTION_NOTE")
-    private String remarks;
+    @Column(name = "TRANSACTION_STOCK_AMOUNT")
+    private Long transactionStockAmount;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="TRANSACTION_STATUS")
+    @Column(name = "TRANSACTION_STATUS")
     private TransactionStatus transactionStatus;
 
-    @Column(name="CREATE_USER")
-    private Long createUser;
+    @Column(name = "TRANSACTION_NOTE")
+    private String transactionNote;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "ACTIVITY_USER", referencedColumnName = "ID")
+    private User activityUser;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="CREATE_TIME")
-    private Date createTime;
-
-    @Column(name="TRANSACTION_VERSION")
-    private Long version;
-
-    @Column(name="ACTIVITY_USER")
-    private Long activityUser;
-
-    @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="ACTIVITY_TIME")
+    @Column(name = "ACTIVITY_TIME")
     private Date activityTime;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="ACTIVITY_ACTION")
+    @Column(name = "ACTIVITY_ACTION")
     private ActivityAction activityAction;
 
     public ActivityTransaction() {}
 
-    public ActivityTransaction(Transaction transaction) {
+    public ActivityTransaction(Transaction transaction, User user, ActivityAction action) {
         transactionId = transaction.getId();
+        transactionLedger = transaction.getTransactionLedger().getId();
         transactionAccount = transaction.getTransactionAccount().getId();
         transactionDate = transaction.getTransactionDate();
-        transactionAmount = transaction.getTransactionAmount();
         transactionType = transaction.getTransactionType();
-        transactionDescription = transaction.getTransactionDescription();
-        remarks = transaction.getRemarks();
+        transactionOtherDesc = transaction.getTransactionOtherDesc();
+        transactionOtherAmount = transaction.getTransactionOtherAmount();
+        if(transaction.getTransactionStockCompany() != null) {
+            transactionStockCompany = transaction.getTransactionStockCompany().getId();
+        }
+        transactionStockAmount = transaction.getTransactionStockAmount();
         transactionStatus = transaction.getTransactionStatus();
-        shareCompany = transaction.getShareCompany().getId();
-        shareCount = transaction.getShareCount();
-        createUser = transaction.getCreateUser().getId();
-        createTime = transaction.getCreateTime();
-        version = transaction.getVersion();
+        transactionNote = transaction.getTransactionNote();
+        activityUser = user;
+        activityTime = new Date();
+        activityAction = action;
     }
 
     public Long getActivityId() {
@@ -110,6 +107,14 @@ public class ActivityTransaction implements Serializable {
         this.transactionId = transactionId;
     }
 
+    public Long getTransactionLedger() {
+        return transactionLedger;
+    }
+
+    public void setTransactionLedger(Long transactionLedger) {
+        this.transactionLedger = transactionLedger;
+    }
+
     public Long getTransactionAccount() {
         return transactionAccount;
     }
@@ -126,14 +131,6 @@ public class ActivityTransaction implements Serializable {
         this.transactionDate = transactionDate;
     }
 
-    public Double getTransactionAmount() {
-        return transactionAmount;
-    }
-
-    public void setTransactionAmount(Double transactionAmount) {
-        this.transactionAmount = transactionAmount;
-    }
-
     public TransactionType getTransactionType() {
         return transactionType;
     }
@@ -142,75 +139,59 @@ public class ActivityTransaction implements Serializable {
         this.transactionType = transactionType;
     }
 
-    public String getTransactionDescription() {
-        return transactionDescription;
+    public String getTransactionOtherDesc() {
+        return transactionOtherDesc;
     }
 
-    public void setTransactionDescription(String transactionDescription) {
-        this.transactionDescription = transactionDescription;
+    public void setTransactionOtherDesc(String transactionOtherDesc) {
+        this.transactionOtherDesc = transactionOtherDesc;
     }
 
-    public Long getShareCount() {
-        return shareCount;
+    public Double getTransactionOtherAmount() {
+        return transactionOtherAmount;
     }
 
-    public void setShareCount(Long shareCount) {
-        this.shareCount = shareCount;
+    public void setTransactionOtherAmount(Double transactionOtherAmount) {
+        this.transactionOtherAmount = transactionOtherAmount;
     }
 
-    public Long getShareCompany() {
-        return shareCompany;
+    public Long getTransactionStockCompany() {
+        return transactionStockCompany;
     }
 
-    public void setShareCompany(Long shareCompany) {
-        this.shareCompany = shareCompany;
+    public void setTransactionStockCompany(Long transactionStockCompany) {
+        this.transactionStockCompany = transactionStockCompany;
     }
 
-    public String getRemarks() {
-        return remarks;
+    public Long getTransactionStockAmount() {
+        return transactionStockAmount;
     }
 
-    public void setRemarks(String remarks) {
-        this.remarks = remarks;
+    public void setTransactionStockAmount(Long transactionStockAmount) {
+        this.transactionStockAmount = transactionStockAmount;
     }
 
     public TransactionStatus getTransactionStatus() {
         return transactionStatus;
     }
 
-    public void setTransactionStatus(TransactionStatus status) {
-        this.transactionStatus = status;
+    public void setTransactionStatus(TransactionStatus transactionStatus) {
+        this.transactionStatus = transactionStatus;
     }
 
-    public Long getCreateUser() {
-        return createUser;
+    public String getTransactionNote() {
+        return transactionNote;
     }
 
-    public void setCreateUser(Long createUser) {
-        this.createUser = createUser;
+    public void setTransactionNote(String transactionNote) {
+        this.transactionNote = transactionNote;
     }
 
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Long getVersion() {
-        return version;
-    }
-
-    public void setVersion(Long version) {
-        this.version = version;
-    }
-
-    public Long getActivityUser() {
+    public User getActivityUser() {
         return activityUser;
     }
 
-    public void setActivityUser(Long activityUser) {
+    public void setActivityUser(User activityUser) {
         this.activityUser = activityUser;
     }
 
@@ -222,11 +203,11 @@ public class ActivityTransaction implements Serializable {
         this.activityTime = activityTime;
     }
 
-    public ActivityAction getAction() {
+    public ActivityAction getActivityAction() {
         return activityAction;
     }
 
-    public void setAction(ActivityAction activityAction) {
+    public void setActivityAction(ActivityAction activityAction) {
         this.activityAction = activityAction;
     }
 }

@@ -13,55 +13,59 @@ import java.util.Date;
  * Time: 1:36 PM
  */
 @Entity
-@Table(name="TRANSACTIONS")
+@Table(name = "TRANSACTIONS")
 public class Transaction implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="ID")
+    @Column(name = "ID")
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name="TRANSACTION_ACCOUNT", referencedColumnName="ID")
+    @JoinColumn(name = "TRANSACTION_LEDGER", referencedColumnName = "ID")
+    private Ledger transactionLedger;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "TRANSACTION_ACCOUNT", referencedColumnName = "ID")
     private Account transactionAccount;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="TRANSACTION_DATE")
+    @Column(name = "TRANSACTION_DATE")
     private Date transactionDate;
 
-    @Column(name="TRANSACTION_AMOUNT")
-    private Double transactionAmount;
-
     @Enumerated(EnumType.STRING)
-    @Column(name="TRANSACTION_TYPE")
+    @Column(name = "TRANSACTION_TYPE")
     private TransactionType transactionType;
 
-    @Column(name="TRANSACTION_DESC")
-    private String transactionDescription;
+    @Column(name = "TRANSACTION_OTHER_DESC")
+    private String transactionOtherDesc;
 
-    @Column(name="SHARE_COUNT")
-    private Long shareCount;
+    @Column(name = "TRANSACTION_OTHER_AMOUNT")
+    private Double transactionOtherAmount;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name="SHARE_COMPANY", referencedColumnName="ID")
-    private Company shareCompany;
+    @ManyToOne
+    @JoinColumn(name = "TRANSACTION_STOCK_COMPANY", referencedColumnName = "ID")
+    private Company transactionStockCompany;
 
-    @Column(name="TRANSACTION_NOTE")
-    private String remarks;
+    @Column(name = "TRANSACTION_STOCK_AMOUNT")
+    private Long transactionStockAmount;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="TRANSACTION_STATUS")
+    @Column(name = "TRANSACTION_STATUS")
     private TransactionStatus transactionStatus;
 
+    @Column(name = "TRANSACTION_NOTE")
+    private String transactionNote;
+
     @ManyToOne(optional = false)
-    @JoinColumn(name="CREATE_USER", referencedColumnName="ID")
+    @JoinColumn(name = "CREATE_USER", referencedColumnName = "ID")
     private User createUser;
 
-    @Column(name="CREATE_TIME")
     @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "CREATE_TIME")
     private Date createTime;
 
     @Version
-    @Column(name="INTERNAL_VERSION")
+    @Column(name = "INTERNAL_VERSION")
     private Long version;
 
     public Long getId() {
@@ -70,6 +74,14 @@ public class Transaction implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Ledger getTransactionLedger() {
+        return transactionLedger;
+    }
+
+    public void setTransactionLedger(Ledger transactionLedger) {
+        this.transactionLedger = transactionLedger;
     }
 
     public Account getTransactionAccount() {
@@ -88,14 +100,6 @@ public class Transaction implements Serializable {
         this.transactionDate = transactionDate;
     }
 
-    public Double getTransactionAmount() {
-        return transactionAmount;
-    }
-
-    public void setTransactionAmount(Double transactionAmount) {
-        this.transactionAmount = transactionAmount;
-    }
-
     public TransactionType getTransactionType() {
         return transactionType;
     }
@@ -104,44 +108,52 @@ public class Transaction implements Serializable {
         this.transactionType = transactionType;
     }
 
-    public String getTransactionDescription() {
-        return transactionDescription;
+    public String getTransactionOtherDesc() {
+        return transactionOtherDesc;
     }
 
-    public void setTransactionDescription(String transactionDescription) {
-        this.transactionDescription = transactionDescription;
+    public void setTransactionOtherDesc(String transactionOtherDesc) {
+        this.transactionOtherDesc = transactionOtherDesc;
     }
 
-    public Long getShareCount() {
-        return shareCount;
+    public Double getTransactionOtherAmount() {
+        return transactionOtherAmount;
     }
 
-    public void setShareCount(Long shareCount) {
-        this.shareCount = shareCount;
+    public void setTransactionOtherAmount(Double transactionOtherAmount) {
+        this.transactionOtherAmount = transactionOtherAmount;
     }
 
-    public Company getShareCompany() {
-        return shareCompany;
+    public Company getTransactionStockCompany() {
+        return transactionStockCompany;
     }
 
-    public void setShareCompany(Company shareCompany) {
-        this.shareCompany = shareCompany;
+    public void setTransactionStockCompany(Company transactionStockCompany) {
+        this.transactionStockCompany = transactionStockCompany;
     }
 
-    public String getRemarks() {
-        return remarks;
+    public Long getTransactionStockAmount() {
+        return transactionStockAmount;
     }
 
-    public void setRemarks(String remarks) {
-        this.remarks = remarks;
+    public void setTransactionStockAmount(Long transactionStockAmount) {
+        this.transactionStockAmount = transactionStockAmount;
     }
 
     public TransactionStatus getTransactionStatus() {
         return transactionStatus;
     }
 
-    public void setTransactionStatus(TransactionStatus status) {
-        this.transactionStatus = status;
+    public void setTransactionStatus(TransactionStatus transactionStatus) {
+        this.transactionStatus = transactionStatus;
+    }
+
+    public String getTransactionNote() {
+        return transactionNote;
+    }
+
+    public void setTransactionNote(String transactionNote) {
+        this.transactionNote = transactionNote;
     }
 
     public User getCreateUser() {

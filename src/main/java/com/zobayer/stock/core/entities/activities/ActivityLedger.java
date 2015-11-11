@@ -1,9 +1,11 @@
 package com.zobayer.stock.core.entities.activities;
 
+import com.zobayer.stock.core.entities.Ledger;
 import com.zobayer.stock.core.entities.User;
 import com.zobayer.stock.util.globals.ActivityAction;
 import com.zobayer.stock.util.globals.LedgerStatus;
 
+import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -12,28 +14,50 @@ import java.util.Date;
  * Date: 11/11/2015
  * Time: 4:28 AM
  */
+@Entity
+@Table(name = "ACTIVITY_LEDGERS")
 public class ActivityLedger implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ACTIVITY_ID")
     private Long activityId;
 
+    @Column(name = "LEDGER_ID")
     private Long ledgerId;
 
+    @Column(name = "LEDGER_NAME")
     private String ledgerName;
 
-    private String ledgerDesc;
+    @Column(name = "LEDGER_DETAILS")
+    private String ledgerDetails;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "LEDGER_STATUS")
     private LedgerStatus ledgerStatus;
 
-    private User createUser;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "ACTIVITY_USER", referencedColumnName = "ID")
+    private User activityUser;
 
-    private Date createDate;
-
-    private Long version;
-
-    private Long activityUser;
-
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "ACTIVITY_TIME")
     private Date activityTime;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ACTIVITY_ACTION")
     private ActivityAction activityAction;
+
+    public ActivityLedger() {}
+
+    public ActivityLedger(Ledger ledger, User user, ActivityAction action) {
+        ledgerId = ledger.getId();
+        ledgerName = ledger.getLedgerName();
+        ledgerDetails = ledger.getLedgerDetails();
+        ledgerStatus = ledger.getLedgerStatus();
+        activityUser = user;
+        activityTime = new Date();
+        activityAction = action;
+    }
 
     public Long getActivityId() {
         return activityId;
@@ -59,12 +83,12 @@ public class ActivityLedger implements Serializable {
         this.ledgerName = ledgerName;
     }
 
-    public String getLedgerDesc() {
-        return ledgerDesc;
+    public String getLedgerDetails() {
+        return ledgerDetails;
     }
 
-    public void setLedgerDesc(String ledgerDesc) {
-        this.ledgerDesc = ledgerDesc;
+    public void setLedgerDetails(String ledgerDetails) {
+        this.ledgerDetails = ledgerDetails;
     }
 
     public LedgerStatus getLedgerStatus() {
@@ -75,35 +99,11 @@ public class ActivityLedger implements Serializable {
         this.ledgerStatus = ledgerStatus;
     }
 
-    public User getCreateUser() {
-        return createUser;
-    }
-
-    public void setCreateUser(User createUser) {
-        this.createUser = createUser;
-    }
-
-    public Date getCreateDate() {
-        return createDate;
-    }
-
-    public void setCreateDate(Date createDate) {
-        this.createDate = createDate;
-    }
-
-    public Long getVersion() {
-        return version;
-    }
-
-    public void setVersion(Long version) {
-        this.version = version;
-    }
-
-    public Long getActivityUser() {
+    public User getActivityUser() {
         return activityUser;
     }
 
-    public void setActivityUser(Long activityUser) {
+    public void setActivityUser(User activityUser) {
         this.activityUser = activityUser;
     }
 

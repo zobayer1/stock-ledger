@@ -2,6 +2,7 @@ package com.zobayer.stock.core.entities;
 
 import com.zobayer.stock.util.globals.LedgerStatus;
 
+import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -10,19 +11,34 @@ import java.util.Date;
  * Date: 11/11/2015
  * Time: 4:23 AM
  */
+@Entity
+@Table(name = "LEDGERS")
 public class Ledger implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID")
     private Long id;
 
+    @Column(name = "LEDGER_NAME")
     private String ledgerName;
 
-    private String ledgerDesc;
+    @Column(name = "LEDGER_DETAILS")
+    private String ledgerDetails;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "LEDGER_STATUS")
     private LedgerStatus ledgerStatus;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "CREATE_USER", referencedColumnName = "ID")
     private User createUser;
 
-    private Date createDate;
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "CREATE_TIME")
+    private Date createTime;
 
+    @Version
+    @Column(name = "INTERNAL_VERSION")
     private Long version;
 
     public Long getId() {
@@ -41,12 +57,12 @@ public class Ledger implements Serializable {
         this.ledgerName = ledgerName;
     }
 
-    public String getLedgerDesc() {
-        return ledgerDesc;
+    public String getLedgerDetails() {
+        return ledgerDetails;
     }
 
-    public void setLedgerDesc(String ledgerDesc) {
-        this.ledgerDesc = ledgerDesc;
+    public void setLedgerDetails(String ledgerDetails) {
+        this.ledgerDetails = ledgerDetails;
     }
 
     public LedgerStatus getLedgerStatus() {
@@ -65,12 +81,12 @@ public class Ledger implements Serializable {
         this.createUser = createUser;
     }
 
-    public Date getCreateDate() {
-        return createDate;
+    public Date getCreateTime() {
+        return createTime;
     }
 
-    public void setCreateDate(Date createDate) {
-        this.createDate = createDate;
+    public void setCreateTime(Date createTime) {
+        this.createTime = createTime;
     }
 
     public Long getVersion() {
