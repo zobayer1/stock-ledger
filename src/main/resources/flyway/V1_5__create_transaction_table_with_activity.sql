@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS `transactions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaction_ledger` int(11) NOT NULL,
+  `transaction_account` int(11) NOT NULL,
+  `transaction_date` timestamp NOT NULL,
+  `transaction_type` varchar(16) NOT NULL,
+  `transaction_other_desc` varchar(64) DEFAULT NULL,
+  `transaction_other_amount` double NOT NULL DEFAULT '0',
+  `transaction_stock_company` int(11) DEFAULT NULL,
+  `transaction_stock_amount` int(11) NOT NULL DEFAULT '0',
+  `transaction_note` text DEFAULT NULL,
+  `transaction_status` varchar(16) NOT NULL DEFAULT 'ACTIVE',
+  `create_user` int(11) NOT NULL,
+  `create_time` timestamp NOT NULL,
+  `internal_version` int(11) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_transaction_ledger_id` FOREIGN KEY (`transaction_ledger`) REFERENCES `ledgers` (`id`),
+  CONSTRAINT `fk_transaction_account_id` FOREIGN KEY (`transaction_account`) REFERENCES `accounts` (`id`),
+  CONSTRAINT `fk_transaction_company_id` FOREIGN KEY (`transaction_stock_company`) REFERENCES `companies` (`id`),
+  CONSTRAINT `fk_transaction_user_id` FOREIGN KEY (`create_user`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=2 ;
+
+CREATE TABLE IF NOT EXISTS `activity_transactions` (
+  `activity_id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaction_id` int(11) NOT NULL,
+  `transaction_ledger` int(11) NOT NULL,
+  `transaction_account` int(11) NOT NULL,
+  `transaction_date` timestamp NOT NULL,
+  `transaction_type` varchar(16) NOT NULL,
+  `transaction_other_desc` varchar(64) DEFAULT NULL,
+  `transaction_other_amount` double NOT NULL DEFAULT '0',
+  `transaction_stock_company` int(11) DEFAULT NULL,
+  `transaction_stock_amount` int(11) NOT NULL DEFAULT '0',
+  `transaction_note` text DEFAULT NULL,
+  `transaction_status` varchar(16) NOT NULL,
+  `activity_user` int(11) NOT NULL,
+  `activity_time` timestamp NOT NULL,
+  `activity_action` varchar(16) NOT NULL,
+  PRIMARY KEY (`activity_id`),
+  CONSTRAINT `fk_activity_transaction_user_id` FOREIGN KEY (`activity_user`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=2 ;
