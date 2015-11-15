@@ -1,4 +1,4 @@
-package com.zobayer.stock.web.controllers.ledger;
+package com.zobayer.stock.web.controllers;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +18,7 @@ public class LedgerController {
 
     @RequestMapping(value = "/home", method = RequestMethod.GET)
     public ModelAndView home() {
-        logger.debug("redirect to home page");
+        logger.debug("get request for home page");
         return new ModelAndView("home");
     }
 }

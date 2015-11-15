@@ -14,7 +14,7 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
  * Time: 1:41 AM
  */
 @Configuration
-@ComponentScan("com.zobayer.stock.security")
+@ComponentScan("com.zobayer.stock.core.security")
 @EnableWebSecurity
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
@@ -22,24 +22,21 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests()
-                .antMatchers("/login**").permitAll()
-                .antMatchers("/static/**").permitAll()
-                .anyRequest().authenticated()
+                    .antMatchers("/login**").permitAll()
+                    .antMatchers("/register**").permitAll()
+                    .antMatchers("/static/**").permitAll()
+                    .anyRequest().authenticated()
                 .and()
-                .formLogin()
-                .loginPage("/login")
-                .permitAll()
+                    .formLogin().loginPage("/login")
                 .and()
-                .logout()
-                .logoutSuccessUrl("/login?logout")
-                .permitAll()
+                    .logout().logoutSuccessUrl("/login?logout=success")
                 .and()
-                .csrf();
+                    .csrf();
     }
 
     @Autowired
-    public void configAuthBuilder(AuthenticationManagerBuilder auth) throws Exception {
-        auth
+    public void configAuthBuilder(AuthenticationManagerBuilder authBuilder) throws Exception {
+        authBuilder
                 .inMemoryAuthentication()
                     .withUser("zobayer").password("123456").roles("USER");
     }
