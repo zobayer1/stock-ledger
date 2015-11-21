@@ -20,7 +20,7 @@ public class AuthController {
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
     @RequestMapping(value = "/login", method = RequestMethod.GET)
-    public ModelAndView login() {
+    public ModelAndView loginForm() {
         logger.debug("get request for login page");
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -34,7 +34,7 @@ public class AuthController {
     }
 
     @RequestMapping(value = "/register", method = RequestMethod.GET)
-    public ModelAndView register() {
+    public ModelAndView registrationForm() {
         logger.debug("get request for register page");
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

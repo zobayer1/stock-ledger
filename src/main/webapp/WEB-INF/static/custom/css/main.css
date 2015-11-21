@@ -22,12 +22,15 @@ body {
         left: 50%;
         transform: translate(-50%, -50%);
     }
-}
 
-@media all {
     .v-center {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
+    }
+
+    .navbar-fixed-bottom {
+        width: inherit;
+        margin: 0 auto;
     }
 }
