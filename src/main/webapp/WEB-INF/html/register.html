@@ -39,11 +39,33 @@
                         <div class="panel-body">
                             <form th:action="@{/registration}" th:object="${user}" method="post" class="form-horizontal">
                                 <div class="input-group">
+                                    <label for="firstname" id="input-firstname" class="input-group-addon" aria-hidden="true">
+                                        <i class="glyphicon glyphicon-pencil"></i>
+                                    </label>
+                                    <div class="controls">
+                                        <input id="firstname" class="form-control" aria-describedby="input-firstname" type="text"
+                                               name="firstName"
+                                               th:placeholder="#{register.regform.firstname}" th:field="*{firstName}"/>
+                                    </div>
+                                </div>
+                                <div class="input-group" style="margin-top:20px;">
+                                    <label for="lastname" id="input-lastname" class="input-group-addon" aria-hidden="true">
+                                        <i class="glyphicon glyphicon-pencil"></i>
+                                    </label>
+                                    <div class="controls">
+                                        <input id="lastname" class="form-control" aria-describedby="input-lastname" type="text"
+                                               name="lastName"
+                                               th:placeholder="#{register.regform.lastname}" th:field="*{lastName}"/>
+                                    </div>
+                                </div>
+                                <div class="input-group" style="margin-top:20px;">
                                     <label for="username" id="input-username" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-user"></i>
                                     </label>
                                     <div class="controls">
-                                        <input id="username" class="form-control" aria-describedby="input-username" type="text" name="username" th:placeholder="#{login.loginform.username}"/>
+                                        <input id="username" class="form-control" aria-describedby="input-username" type="text"
+                                               name="username"
+                                               th:placeholder="#{register.regform.username}" th:field="*{username}"/>
                                     </div>
                                 </div>
                                 <div class="input-group" style="margin-top:20px;">
@@ -51,10 +73,32 @@
                                         <i class="glyphicon glyphicon-lock"></i>
                                     </label>
                                     <div class="controls">
-                                        <input id="password" class="form-control" aria-describedby="input-password" type="password" name="password" th:placeholder="#{login.loginform.password}"/>
+                                        <input id="password" class="form-control" aria-describedby="input-password" type="password"
+                                               name="password"
+                                               th:placeholder="#{register.regform.password}" th:field="*{password}"/>
                                     </div>
                                 </div>
-                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                <div class="input-group" style="margin-top:20px;">
+                                    <label for="matching-password" id="input-matching-password" class="input-group-addon" aria-hidden="true">
+                                        <i class="glyphicon glyphicon-lock"></i>
+                                    </label>
+                                    <div class="controls">
+                                        <input id="matching-password" class="form-control" aria-describedby="input-matching-password" type="password"
+                                               name="matchingPassword"
+                                               th:placeholder="#{register.regform.repeatPassword}" th:field="*{matchingPassword}"/>
+                                    </div>
+                                </div>
+                                <div class="input-group" style="margin-top:20px;">
+                                    <label for="email" id="input-email" class="input-group-addon" aria-hidden="true">
+                                        <i class="glyphicon glyphicon-envelope"></i>
+                                    </label>
+                                    <div class="controls">
+                                        <input id="email" class="form-control" aria-describedby="input-email" type="text"
+                                               name="email"
+                                               th:placeholder="#{register.regform.email}" th:field="*{email}"/>
+                                    </div>
+                                </div>
+                                <!--<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
                                 <div class="controls" style="margin-top:20px;">
                                     <input type="submit" class="btn btn-primary col-md-6" th:value="#{register.regform.button}"/>
                                 </div>

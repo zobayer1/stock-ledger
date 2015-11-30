@@ -58,6 +58,7 @@ public class AuthController {
 
     @RequestMapping(value = "/registration", method = RequestMethod.POST)
     public ModelAndView registerUserAccount(@ModelAttribute("user") UserLightDto userDto, BindingResult result, WebRequest request, Errors errors) {
+        logger.debug("post request for registration form submit");
         return new ModelAndView("registration", "user", userDto);
     }
 

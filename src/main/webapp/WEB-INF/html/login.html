@@ -49,7 +49,8 @@
                                         <i class="glyphicon glyphicon-user"></i>
                                     </label>
                                     <div class="controls">
-                                        <input id="username" class="form-control" aria-describedby="input-username" type="text" name="username" th:placeholder="#{login.loginform.username}"/>
+                                        <input id="username" class="form-control" aria-describedby="input-username" type="text" name="username"
+                                               th:placeholder="#{login.loginform.username}"/>
                                     </div>
                                 </div>
                                 <div class="input-group" style="margin-top:20px;">
@@ -57,10 +58,11 @@
                                         <i class="glyphicon glyphicon-lock"></i>
                                     </label>
                                     <div class="controls">
-                                        <input id="password" class="form-control" aria-describedby="input-password" type="password" name="password" th:placeholder="#{login.loginform.password}"/>
+                                        <input id="password" class="form-control" aria-describedby="input-password" type="password" name="password"
+                                               th:placeholder="#{login.loginform.password}"/>
                                     </div>
                                 </div>
-                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                <!--<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
                                 <div class="controls" style="margin-top:20px;">
                                     <input type="submit" class="btn btn-primary col-md-6" th:value="#{login.loginform.button}"/>
                                 </div>
