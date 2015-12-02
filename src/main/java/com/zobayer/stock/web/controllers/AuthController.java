@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.servlet.ModelAndView;
 
 /**
  * Author: Zobayer
@@ -26,40 +25,42 @@ public class AuthController {
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
     @RequestMapping(value = "/login", method = RequestMethod.GET)
-    public ModelAndView loginForm() {
+    public String loginForm() {
         logger.debug("get request for login page");
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         if (!(auth instanceof AnonymousAuthenticationToken)) {
             logger.debug("user is already logged in, redirecting to home page");
-            return new ModelAndView("redirect:/home");
+            return "redirect:/home";
         }
 
-        return new ModelAndView("login");
+        return "login";
     }
 
     @RequestMapping(value = "/register", method = RequestMethod.GET)
-    public ModelAndView registrationForm(Model model) {
+    public String registrationForm(Model model) {
         logger.debug("get request for register page");
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         if (!(auth instanceof AnonymousAuthenticationToken)) {
             logger.debug("user is already logged in, redirecting to home page");
-            return new ModelAndView("redirect:/home");
+            return "redirect:/home";
         }
 
         UserLightDto userDto = new UserLightDto();
         model.addAttribute("user", userDto);
 
-        return new ModelAndView("register");
+        return "register";
     }
 
-    @RequestMapping(value = "/registration", method = RequestMethod.POST)
-    public ModelAndView registerUserAccount(@ModelAttribute("user") UserLightDto userDto, BindingResult result, WebRequest request, Errors errors) {
+    @RequestMapping(value = "/register", method = RequestMethod.POST)
+    public String registerUserAccount(@ModelAttribute("user") UserLightDto userDto,
+                                      WebRequest request, Model model, BindingResult result, Errors errors) {
         logger.debug("post request for registration form submit");
-        return new ModelAndView("registration", "user", userDto);
+        model.addAttribute("user", userDto);
+        return "register";
     }
 
 }

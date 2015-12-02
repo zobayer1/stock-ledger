@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <property name="logdir" value="C:/apache-tomcat-8.0.8/logs"/>
+    <property name="logdir" value="/opt/Apache/tomcat/logs"/>
 
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
