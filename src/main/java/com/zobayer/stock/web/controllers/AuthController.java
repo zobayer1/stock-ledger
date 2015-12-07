@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.context.request.WebRequest;
 
+import javax.validation.Valid;
+
 /**
  * Author: Zobayer
  * Date: 11/16/2015
@@ -56,7 +58,7 @@ public class AuthController {
     }
 
     @RequestMapping(value = "/register", method = RequestMethod.POST)
-    public String registerUserAccount(@ModelAttribute("user") UserLightDto userDto,
+    public String registerUserAccount(@ModelAttribute("user") @Valid UserLightDto userDto,
                                       WebRequest request, Model model, BindingResult result, Errors errors) {
         logger.debug("post request for registration form submit");
         model.addAttribute("user", userDto);

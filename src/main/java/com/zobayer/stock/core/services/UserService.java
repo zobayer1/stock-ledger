@@ -1,6 +1,7 @@
 package com.zobayer.stock.core.services;
 
 import com.zobayer.stock.core.entities.User;
+import com.zobayer.stock.web.dto.UserLightDto;
 
 /**
  * Author: Zobayer
@@ -8,5 +9,6 @@ import com.zobayer.stock.core.entities.User;
  * Time: 9:24 PM
  */
 public interface UserService {
+    User createNewUser(UserLightDto userDto);
     User findByUsernameAndPassword(String username, String password);
 }

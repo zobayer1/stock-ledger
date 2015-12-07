@@ -1,5 +1,7 @@
 package com.zobayer.stock.web.dto;
 
+import com.zobayer.stock.util.validations.PasswordMatches;
+import com.zobayer.stock.util.validations.ValidEmail;
 import org.hibernate.validator.constraints.NotEmpty;
 
 import javax.validation.constraints.NotNull;
@@ -10,6 +12,7 @@ import java.io.Serializable;
  * Date: 11/22/2015
  * Time: 3:21 AM
  */
+@PasswordMatches
 public class UserLightDto implements Serializable {
     @NotNull
     @NotEmpty
@@ -30,6 +33,7 @@ public class UserLightDto implements Serializable {
 
     @NotNull
     @NotEmpty
+    @ValidEmail
     private String email;
 
     public String getFirstName() {
