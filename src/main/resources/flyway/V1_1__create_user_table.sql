@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(32) NOT NULL,
-  `password` varchar(60) NOT NULL,
+  `password` varchar(128) NOT NULL,
   `full_name` varchar(32) DEFAULT NULL,
   `email` varchar(32) DEFAULT NULL,
   `join_date` timestamp NOT NULL,
@@ -15,6 +15,6 @@ CREATE TABLE IF NOT EXISTS `users` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=2 ;
 
 INSERT INTO `users`
-(`id`, `username`, `password`, `full_name`, `email`, `join_date`, `dob`, `sex`, `status`, `privilege`)
+  (`id`, `username`, `password`, `full_name`, `email`, `join_date`, `dob`, `sex`, `status`, `privilege`)
 VALUES
   (NULL, 'admin', '$2a$10$RELTf1MECyLZW.swi/KnzujTUXOelhl1bymYy84GJ5DNxviWpDuni', 'Administrator', 'admin@stock-ledger.com', NOW(), NULL, NULL, 'ACTIVE', 'ADMIN');

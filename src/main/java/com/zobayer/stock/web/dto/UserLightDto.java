@@ -98,7 +98,6 @@ public class UserLightDto implements Serializable {
         user.setId(this.id);
         user.setFullName(this.fullName);
         user.setUsername(this.username);
-        user.setPassword(this.password);
         user.setEmail(this.email);
         return user;
     }

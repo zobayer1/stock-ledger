@@ -9,6 +9,6 @@ import com.zobayer.stock.web.dto.UserLightDto;
  * Time: 9:24 PM
  */
 public interface UserService {
-    User createNewUser(UserLightDto userDto);
-    User findByUsernameAndPassword(String username, String password);
+    UserLightDto createNewUser(UserLightDto userDto);
+    UserLightDto findByUsernameAndPassword(String username, String password);
 }

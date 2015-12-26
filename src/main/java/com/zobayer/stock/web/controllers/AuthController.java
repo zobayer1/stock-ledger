@@ -1,8 +1,12 @@
 package com.zobayer.stock.web.controllers;
 
+import com.zobayer.stock.core.services.UserService;
+import com.zobayer.stock.util.exceptions.EmailAlreadyExistsException;
+import com.zobayer.stock.util.exceptions.UserAlreadyExistsException;
 import com.zobayer.stock.web.dto.UserLightDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +28,10 @@ import javax.validation.Valid;
  */
 @Controller
 public class AuthController {
+
+    @Autowired
+    private UserService userService;
+
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
     @RequestMapping(value = "/login", method = RequestMethod.GET)
@@ -58,9 +66,22 @@ public class AuthController {
     }
 
     @RequestMapping(value = "/register", method = RequestMethod.POST)
-    public String registerUserAccount(@ModelAttribute("user") @Valid UserLightDto userDto,
-                                      WebRequest request, Model model, BindingResult result, Errors errors) {
+    public String registerUserAccount(@ModelAttribute("user") @Valid UserLightDto userDto, BindingResult result,
+                                      WebRequest request, Model model, Errors errors) {
         logger.debug("post request for registration form submit");
+
+        if(!result.hasErrors()) {
+            try {
+                userDto = userService.createNewUser(userDto);
+            } catch (UserAlreadyExistsException ex) {
+                result.rejectValue("username", "register.regform.errors.duplicateUsername");
+            } catch (EmailAlreadyExistsException ex) {
+                result.rejectValue("username", "register.regform.errors.duplicateEmail");
+            } catch (Exception ex) {
+                logger.debug("database exception");
+                result.rejectValue("username", "common.errors.serverError");
+            }
+        }
         model.addAttribute("user", userDto);
         return "register";
     }

@@ -14,7 +14,7 @@ import java.lang.annotation.*;
 @Constraint(validatedBy = PasswordMatchValidator.class)
 @Documented
 public @interface PasswordMatches {
-    String message() default "passwords did not match";
+    String message() default "register.regform.errors.passwordMismatch";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }

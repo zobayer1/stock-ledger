@@ -14,7 +14,7 @@ import java.lang.annotation.*;
 @Constraint(validatedBy = EmailValidator.class)
 @Documented
 public @interface ValidEmail {
-    String message() default "invalid email";
+    String message() default "register.regform.errors.invalidEmail";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }
