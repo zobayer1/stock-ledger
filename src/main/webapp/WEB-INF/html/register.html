@@ -39,23 +39,13 @@
                         <div class="panel-body">
                             <form th:action="@{/register}" th:object="${user}" method="post" class="form-horizontal">
                                 <div class="input-group">
-                                    <label for="firstname" id="input-firstname" class="input-group-addon" aria-hidden="true">
+                                    <label for="fullname" id="input-fullname" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-pencil"></i>
                                     </label>
                                     <div class="controls">
-                                        <input id="firstname" class="form-control" aria-describedby="input-firstname" type="text"
-                                               name="firstName"
-                                               th:placeholder="#{register.regform.firstname}" th:field="*{firstName}"/>
-                                    </div>
-                                </div>
-                                <div class="input-group" style="margin-top:20px;">
-                                    <label for="lastname" id="input-lastname" class="input-group-addon" aria-hidden="true">
-                                        <i class="glyphicon glyphicon-pencil"></i>
-                                    </label>
-                                    <div class="controls">
-                                        <input id="lastname" class="form-control" aria-describedby="input-lastname" type="text"
-                                               name="lastName"
-                                               th:placeholder="#{register.regform.lastname}" th:field="*{lastName}"/>
+                                        <input id="fullname" class="form-control" aria-describedby="input-fullname" type="text"
+                                               name="fullname"
+                                               th:placeholder="#{register.regform.fullName}" th:field="*{fullName}"/>
                                     </div>
                                 </div>
                                 <div class="input-group" style="margin-top:20px;">

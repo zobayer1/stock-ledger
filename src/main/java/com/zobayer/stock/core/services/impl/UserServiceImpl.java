@@ -45,11 +45,7 @@ public class UserServiceImpl implements UserService {
             throw new EmailAlreadyExistsException();
         }
 
-        User user = new User();
-        user.setUsername(userDto.getUsername());
-        user.setFullName(userDto.getFirstName() + " " + userDto.getLastName());
-        user.setEmail(userDto.getEmail());
-        user.setPassword(userDto.getPassword());
+        User user = userDto.toUser();
 
         return userRepo.save(user);
     }

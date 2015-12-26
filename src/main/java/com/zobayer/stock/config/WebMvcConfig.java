@@ -1,5 +1,7 @@
 package com.zobayer.stock.config;
 
+import com.zobayer.stock.util.validations.EmailValidator;
+import com.zobayer.stock.util.validations.PasswordMatchValidator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -44,6 +46,16 @@ public class WebMvcConfig extends WebMvcConfigurerAdapter {
         LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
         lci.setParamName("lang");
         return lci;
+    }
+
+    @Bean
+    public EmailValidator emailValidator() {
+        return new EmailValidator();
+    }
+
+    @Bean
+    public PasswordMatchValidator passwordMatchValidator() {
+        return new PasswordMatchValidator();
     }
 
     @Override

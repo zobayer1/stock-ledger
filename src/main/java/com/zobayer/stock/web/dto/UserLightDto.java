@@ -1,5 +1,6 @@
 package com.zobayer.stock.web.dto;
 
+import com.zobayer.stock.core.entities.User;
 import com.zobayer.stock.util.validations.PasswordMatches;
 import com.zobayer.stock.util.validations.ValidEmail;
 import org.hibernate.validator.constraints.NotEmpty;
@@ -14,13 +15,12 @@ import java.io.Serializable;
  */
 @PasswordMatches
 public class UserLightDto implements Serializable {
-    @NotNull
-    @NotEmpty
-    private String firstName;
+
+    private Long id;
 
     @NotNull
     @NotEmpty
-    private String lastName;
+    private String fullName;
 
     @NotNull
     @NotEmpty
@@ -36,20 +36,29 @@ public class UserLightDto implements Serializable {
     @ValidEmail
     private String email;
 
-    public String getFirstName() {
-        return firstName;
+    public UserLightDto() {}
+
+    public UserLightDto(User user) {
+        this.id = user.getId();
+        this.fullName = user.getFullName();
+        this.username = user.getUsername();
+        this.email = user.getEmail();
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public Long getId() {
+        return id;
     }
 
-    public String getLastName() {
-        return lastName;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getUsername() {
@@ -82,5 +91,15 @@ public class UserLightDto implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public User toUser() {
+        User user = new User();
+        user.setId(this.id);
+        user.setFullName(this.fullName);
+        user.setUsername(this.username);
+        user.setPassword(this.password);
+        user.setEmail(this.email);
+        return user;
     }
 }
