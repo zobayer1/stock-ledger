@@ -29,6 +29,9 @@ public class UserLightDto implements Serializable {
     @NotNull
     @NotEmpty
     private String password;
+
+    @NotNull
+    @NotEmpty
     private String matchingPassword;
 
     @NotNull

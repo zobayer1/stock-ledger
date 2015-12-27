@@ -76,10 +76,10 @@ public class AuthController {
             } catch (UserAlreadyExistsException ex) {
                 result.rejectValue("username", "register.regform.errors.duplicateUsername");
             } catch (EmailAlreadyExistsException ex) {
-                result.rejectValue("username", "register.regform.errors.duplicateEmail");
+                result.rejectValue("email", "register.regform.errors.duplicateEmail");
             } catch (Exception ex) {
                 logger.debug("database exception");
-                result.rejectValue("username", "common.errors.serverError");
+                // redirect to error page
             }
         }
         model.addAttribute("user", userDto);

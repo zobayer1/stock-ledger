@@ -38,7 +38,7 @@
                         </div>
                         <div class="panel-body">
                             <form th:action="@{/register}" th:object="${user}" method="post" class="form-horizontal">
-                                <div class="input-group">
+                                <div class="input-group" th:class="${#fields.hasErrors('fullName')}? 'input-group has-error' : 'input-group'">
                                     <label for="fullname" id="input-fullname" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-pencil"></i>
                                     </label>
@@ -48,7 +48,7 @@
                                                th:placeholder="#{register.regform.fullName}" th:field="*{fullName}"/>
                                     </div>
                                 </div>
-                                <div class="input-group" style="margin-top:20px;">
+                                <div class="input-group" th:class="${#fields.hasErrors('username')}? 'input-group has-error' : 'input-group'" style="margin-top:20px;">
                                     <label for="username" id="input-username" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-user"></i>
                                     </label>
@@ -58,7 +58,7 @@
                                                th:placeholder="#{register.regform.username}" th:field="*{username}"/>
                                     </div>
                                 </div>
-                                <div class="input-group" style="margin-top:20px;">
+                                <div class="input-group" th:class="${#fields.hasErrors('password')}? 'input-group has-error' : 'input-group'" style="margin-top:20px;">
                                     <label for="password" id="input-password" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-lock"></i>
                                     </label>
@@ -68,7 +68,7 @@
                                                th:placeholder="#{register.regform.password}" th:field="*{password}"/>
                                     </div>
                                 </div>
-                                <div class="input-group" style="margin-top:20px;">
+                                <div class="input-group" th:class="${#fields.hasErrors('matchingPassword')}? 'input-group has-error' : 'input-group'" style="margin-top:20px;">
                                     <label for="matching-password" id="input-matching-password" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-lock"></i>
                                     </label>
@@ -78,7 +78,7 @@
                                                th:placeholder="#{register.regform.repeatPassword}" th:field="*{matchingPassword}"/>
                                     </div>
                                 </div>
-                                <div class="input-group" style="margin-top:20px;">
+                                <div class="input-group" th:class="${#fields.hasErrors('email')}? 'input-group has-error' : 'input-group'" style="margin-top:20px;">
                                     <label for="email" id="input-email" class="input-group-addon" aria-hidden="true">
                                         <i class="glyphicon glyphicon-envelope"></i>
                                     </label>
