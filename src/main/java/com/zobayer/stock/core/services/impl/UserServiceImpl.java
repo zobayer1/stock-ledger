@@ -71,10 +71,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserLightDto findByUsernameAndPassword(String username, String password) {
+    public UserLightDto findByUsername(String username) {
         logger.debug("finding user by username {}", username);
 
-        Optional<User> userOpt = userRepo.findByUsernameAndPassword(username, password);
+        Optional<User> userOpt = userRepo.findByUsername(username);
 
         if(userOpt.isPresent()) {
             User user = userOpt.get();

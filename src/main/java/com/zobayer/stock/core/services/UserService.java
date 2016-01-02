@@ -10,5 +10,5 @@ import com.zobayer.stock.web.dto.UserLightDto;
  */
 public interface UserService {
     UserLightDto createNewUser(UserLightDto userDto);
-    UserLightDto findByUsernameAndPassword(String username, String password);
+    UserLightDto findByUsername(String username);
 }

@@ -15,9 +15,6 @@ import java.util.Optional;
  */
 @Repository
 public interface UserRepository extends PagingAndSortingRepository<User, Long> {
-    @Query("SELECT o FROM User o WHERE o.username = :username AND o.password = :password")
-    Optional<User> findByUsernameAndPassword(@Param("username") String username, @Param("password") String password);
-
     @Query("SELECT o FROM User o WHERE o.username = :username")
     Optional<User> findByUsername(@Param("username") String username);
 
