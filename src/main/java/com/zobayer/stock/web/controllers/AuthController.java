@@ -13,11 +13,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.validation.Valid;
 
@@ -67,23 +66,32 @@ public class AuthController {
 
     @RequestMapping(value = "/register", method = RequestMethod.POST)
     public String registerUserAccount(@ModelAttribute("user") @Valid UserLightDto userDto, BindingResult result,
-                                      WebRequest request, Model model, Errors errors) {
+                                      Model model, RedirectAttributes redirectAttributes) throws Exception {
         logger.debug("post request for registration form submit");
 
         if(!result.hasErrors()) {
             try {
                 userDto = userService.createNewUser(userDto);
+                redirectAttributes.addFlashAttribute("reg_success", "Registration Successful");
+                return "redirect:/login";
             } catch (UserAlreadyExistsException ex) {
                 result.rejectValue("username", "register.regform.errors.duplicateUsername");
             } catch (EmailAlreadyExistsException ex) {
                 result.rejectValue("email", "register.regform.errors.duplicateEmail");
             } catch (Exception ex) {
                 logger.debug("database exception");
-                // redirect to error page
+                throw ex;
             }
         }
         model.addAttribute("user", userDto);
         return "register";
+    }
+
+    @RequestMapping(value = "/logout", method = RequestMethod.GET)
+    public String logout(RedirectAttributes redirectAttributes) {
+        logger.debug("user logged out");
+        redirectAttributes.addFlashAttribute("logout_success", "Logout Successful");
+        return "redirect:/login";
     }
 
 }

@@ -10,7 +10,6 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -47,11 +46,12 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                     .antMatchers("/login**").permitAll()
                     .antMatchers("/register**").permitAll()
                     .antMatchers("/static/**").permitAll()
+                    .antMatchers("/logout/**").permitAll()
                     .anyRequest().authenticated()
                 .and()
                     .formLogin().loginPage("/login")
                 .and()
-                    .logout().logoutSuccessUrl("/login?logout=success")
+                    .logout().logoutSuccessUrl("/logout")
                 .and()
                     .csrf();
     }

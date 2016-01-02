@@ -22,7 +22,7 @@ public class AccountUserDetails implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        GrantedAuthority grantedAuthority = () -> { return user.getPrivilege().toString(); };
+        GrantedAuthority grantedAuthority = () -> user.getPrivilege().toString();
         ArrayList<GrantedAuthority> authorities = new ArrayList<>();
         authorities.add(grantedAuthority);
         return authorities;
