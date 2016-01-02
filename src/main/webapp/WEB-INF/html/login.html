@@ -30,14 +30,19 @@
                     </ul>
                 </div>
             </div>
+
+            <div class="alert alert-success" role="alert" th:if="${reg_success != null}" style="text-align:center;">
+                <span th:text="#{login.loginform.msg.regSuccess}"></span>
+            </div>
+            <div class="alert alert-danger" role="alert" th:if="${param.error}" style="text-align:center;">
+                <span th:text="#{login.loginform.msg.wrong}"></span>
+            </div>
+            <div class="alert alert-success" role="alert" th:if="${logout_success != null}" style="text-align:center;">
+                <span th:text="#{login.loginform.msg.logout}"></span>
+            </div>
+
             <div class="row vh-center">
                 <div class="col-sm-6 col-md-4 col-sm-offset-3 col-md-offset-4">
-                    <div class="alert alert-danger" role="alert" th:if="${param.error}" style="position:absolute;width:91%;bottom:-80px;text-align:center;">
-                        <span th:text="#{login.loginform.msg.wrong}"></span>
-                    </div>
-                    <div class="alert alert-success" role="alert" th:if="${param.logout}" style="position:absolute;width:91%;bottom:-80px;text-align:center;">
-                        <span th:text="#{login.loginform.msg.logout}"></span>
-                    </div>
                     <div class="panel panel-info">
                         <div class="panel-heading">
                             <div class="panel-title"><span th:text="#{login.loginform.title}"></span></div>
