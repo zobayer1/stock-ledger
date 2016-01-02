@@ -1,6 +1,5 @@
 package com.zobayer.stock.core.services;
 
-import com.zobayer.stock.core.entities.User;
 import com.zobayer.stock.web.dto.UserLightDto;
 
 /**
@@ -10,5 +9,4 @@ import com.zobayer.stock.web.dto.UserLightDto;
  */
 public interface UserService {
     UserLightDto createNewUser(UserLightDto userDto);
-    UserLightDto findByUsername(String username);
 }

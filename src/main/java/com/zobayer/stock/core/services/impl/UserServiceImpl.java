@@ -70,21 +70,4 @@ public class UserServiceImpl implements UserService {
         return null;
     }
 
-    @Override
-    public UserLightDto findByUsername(String username) {
-        logger.debug("finding user by username {}", username);
-
-        Optional<User> userOpt = userRepo.findByUsername(username);
-
-        if(userOpt.isPresent()) {
-            User user = userOpt.get();
-            logger.debug("user found with id {}", user.getId());
-            return new UserLightDto(user);
-        } else {
-            logger.debug("user was not found");
-        }
-
-        return null;
-    }
-
 }

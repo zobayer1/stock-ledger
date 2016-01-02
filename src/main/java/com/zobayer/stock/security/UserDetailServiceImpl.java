@@ -2,7 +2,6 @@ package com.zobayer.stock.security;
 
 import com.zobayer.stock.core.entities.User;
 import com.zobayer.stock.core.repositories.UserRepository;
-import com.zobayer.stock.core.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
