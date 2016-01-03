@@ -17,8 +17,8 @@ public class LedgerController {
     private static final Logger logger = LoggerFactory.getLogger(LedgerController.class);
 
     @RequestMapping(value = "/home", method = RequestMethod.GET)
-    public ModelAndView home() {
+    public String home() {
         logger.debug("get request for home page");
-        return new ModelAndView("home");
+        return "home";
     }
 }
