@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
-import java.util.Optional;
 
 /**
  * Author: Zobayer
@@ -38,21 +37,21 @@ public class UserServiceImpl implements UserService {
     public UserLightDto createNewUser(UserLightDto userDto) {
         logger.debug("create new user request with username {}", userDto.getUsername());
 
-        Optional<User> userOpt = userRepo.findByUsername(userDto.getUsername());
+        User user = userRepo.findByUsername(userDto.getUsername());
 
-        if(userOpt.isPresent()) {
+        if(user != null) {
             logger.debug("username {} already exists", userDto.getUsername());
             throw new UserAlreadyExistsException();
         }
 
-        userOpt = userRepo.findByEmail(userDto.getEmail());
+        user = userRepo.findByEmail(userDto.getEmail());
 
-        if(userOpt.isPresent()) {
+        if(user != null) {
             logger.debug("email {} already exists", userDto.getEmail());
             throw new EmailAlreadyExistsException();
         }
 
-        User user = userDto.toUser();
+        user = userDto.toUser();
         user.setStatus(UserStatus.ACTIVE);
         user.setPrivilege(UserPrivilege.USER);
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));

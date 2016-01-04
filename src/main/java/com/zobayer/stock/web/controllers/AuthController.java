@@ -41,7 +41,7 @@ public class AuthController {
 
         if (!(auth instanceof AnonymousAuthenticationToken)) {
             logger.debug("user is already logged in, redirecting to home page");
-            return "redirect:/home";
+            return "redirect:/";
         }
 
         return "login";
@@ -55,7 +55,7 @@ public class AuthController {
 
         if (!(auth instanceof AnonymousAuthenticationToken)) {
             logger.debug("user is already logged in, redirecting to home page");
-            return "redirect:/home";
+            return "redirect:/";
         }
 
         UserLightDto userDto = new UserLightDto();

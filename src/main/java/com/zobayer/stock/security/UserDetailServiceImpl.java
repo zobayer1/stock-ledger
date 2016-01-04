@@ -8,8 +8,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 
-import java.util.Optional;
-
 /**
  * Author: Zobayer
  * Date: 1/3/2016
@@ -23,12 +21,12 @@ public class UserDetailServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<User> userOpt = userRepo.findByUsername(username);
+        User user = userRepo.findByUsername(username);
 
-        if(!userOpt.isPresent()) {
+        if(user == null) {
             throw new UsernameNotFoundException(String.format("username %s does not exist", username));
         }
 
-        return new AccountUserDetails(userOpt.get());
+        return new AccountUserDetails(user);
     }
 }

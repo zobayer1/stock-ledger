@@ -57,4 +57,8 @@ public class AccountUserDetails implements UserDetails {
     public boolean isEnabled() {
         return user.getStatus() == UserStatus.ACTIVE;
     }
+
+    public User getUser() {
+        return user;
+    }
 }
