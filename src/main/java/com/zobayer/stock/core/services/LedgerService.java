@@ -13,5 +13,7 @@ import java.util.List;
 public interface LedgerService {
     List<LedgerDto> getOpenLedgersByUser(User user);
 
+    Long countActiveLedgersForUser(User user);
+
     LedgerDto createNewLedger(LedgerDto ledgerDto, User user);
 }

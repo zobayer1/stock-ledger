@@ -17,4 +17,7 @@ import java.util.stream.Stream;
 public interface LedgerRepository extends PagingAndSortingRepository<Ledger, Long> {
 
     Stream<Ledger> streamAllByLedgerStatusAndCreateUser(LedgerStatus ledgerStatus, User user);
+
+    Long countByLedgerStatusNotAndCreateUser(LedgerStatus ledgerStatus, User user);
+
 }

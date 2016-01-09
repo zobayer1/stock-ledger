@@ -47,6 +47,11 @@ public class LedgerServiceImpl implements LedgerService {
     }
 
     @Override
+    public Long countActiveLedgersForUser(User user) {
+        return ledgerRepo.countByLedgerStatusNotAndCreateUser(LedgerStatus.DELETED, user);
+    }
+
+    @Override
     public LedgerDto createNewLedger(LedgerDto ledgerDto, User user) {
         Ledger ledger = ledgerDto.toLedger();
         ledger.setLedgerStatus(LedgerStatus.OPEN);

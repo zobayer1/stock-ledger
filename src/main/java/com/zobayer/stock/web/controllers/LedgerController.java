@@ -32,11 +32,11 @@ public class LedgerController {
         logger.debug("get request for home page by {}", activeUserDetails.getUsername());
 
         LedgerDto ledgerDto = new LedgerDto();
-        model.addAttribute("ledger", ledgerDto);
+        model.addAttribute("newledger", ledgerDto);
 
-        List<LedgerDto> ledgerDtoList = ledgerService.getOpenLedgersByUser(activeUserDetails.getUser());
-        logger.debug("Found {} open ledger entries for user {}", ledgerDtoList.size(), activeUserDetails.getUsername());
-        model.addAttribute("ledgers", ledgerDtoList);
+        Long ledgerCount = ledgerService.countActiveLedgersForUser(activeUserDetails.getUser());
+        logger.debug("found {} ledgers for user {}", ledgerCount, activeUserDetails.getUsername());
+        model.addAttribute("ledgercount", ledgerCount);
 
         return "home";
     }
