@@ -12,20 +12,18 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
-import java.util.List;
-
 /**
  * Author: Zobayer
  * Date: 9/29/2015
  * Time: 12:39 AM
  */
 @Controller
-public class LedgerController {
+public class HomeController {
 
     @Autowired
     private LedgerService ledgerService;
 
-    private static final Logger logger = LoggerFactory.getLogger(LedgerController.class);
+    private static final Logger logger = LoggerFactory.getLogger(HomeController.class);
 
     @RequestMapping(value = "/", method = RequestMethod.GET)
     public String home(@AuthenticationPrincipal AccountUserDetails activeUserDetails, Model model) {
