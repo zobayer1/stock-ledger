@@ -37,10 +37,10 @@
                 </div>
             </div>
             <div class="jumbotron" style="text-align: center;" th:if="${ledgercount == 0}">
-                <h1><strong th:text="#{ledger.greeting}">Hello!</strong></h1>
-                <p class="lead" th:text="#{ledger.createFirstLedgerText}">Looks like you haven't created any ledger yet...</p>
+                <h1><strong th:text="#{home.greeting}">Hello!</strong></h1>
+                <p class="lead" th:text="#{home.createFirstLedgerText}">Looks like you haven't created any ledger yet...</p>
                 <hr style="padding-bottom:20px;"/>
-                <a class="btn btn-lg btn-success" href="#" role="button"><h2 style="margin-top:10px;" th:text="#{ledger.createFirstLedgerButton}">create your first ledger</h2></a>
+                <a class="btn btn-lg btn-success" href="#" role="button"><h2 style="margin-top:10px;" th:text="#{home.createFirstLedgerButton}">create your first ledger</h2></a>
             </div>
             <div class="row" th:if="${ledgercount gt 0}">
                 This is a row

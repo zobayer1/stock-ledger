@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
  * Time: 12:39 AM
  */
 @Controller
+@RequestMapping("/")
 public class HomeController {
 
     @Autowired
@@ -25,8 +26,8 @@ public class HomeController {
 
     private static final Logger logger = LoggerFactory.getLogger(HomeController.class);
 
-    @RequestMapping(value = "/", method = RequestMethod.GET)
-    public String home(@AuthenticationPrincipal AccountUserDetails activeUserDetails, Model model) {
+    @RequestMapping(method = RequestMethod.GET)
+    public String index(@AuthenticationPrincipal AccountUserDetails activeUserDetails, Model model) {
         logger.debug("get request for home page by {}", activeUserDetails.getUsername());
 
         LedgerDto ledgerDto = new LedgerDto();
