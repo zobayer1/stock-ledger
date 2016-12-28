@@ -28,7 +28,7 @@ This README documents whatever steps are necessary to get the application up and
 * Dependencies
     * Read the `<dependencies/>` section in pom.xml file
 * Database configuration
-    * Make sure `lower_case_table_names = 1` under [mysqld] in `/etc/mysql/mysql.conf.d/mysqld.cnf`
+    * Make sure `lower_case_table_names = 1` under `[mysqld]` in `/etc/mysql/mysql.conf.d/mysqld.cnf`
     * To initialize the database, run the sql queries from the file: `src/main/resources/schema/init.sql`
     * Other tables will be created on application startup automatically by Flyway
     * To remove everything, run the queries from `src/main/resources/schema/cleanup.sql` and drop database
