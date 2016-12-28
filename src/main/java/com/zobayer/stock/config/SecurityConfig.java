@@ -1,6 +1,6 @@
 package com.zobayer.stock.config;
 
-import com.zobayer.stock.security.UserDetailServiceImpl;
+import com.zobayer.stock.core.security.UserDetailServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -20,7 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
  */
 @Configuration
 @EnableWebSecurity
-@ComponentScan("com.zobayer.stock.security")
+@ComponentScan("com.zobayer.stock.core.security")
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired

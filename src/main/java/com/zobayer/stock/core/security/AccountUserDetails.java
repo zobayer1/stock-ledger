@@ -1,4 +1,4 @@
-package com.zobayer.stock.security;
+package com.zobayer.stock.core.security;
 
 import com.zobayer.stock.core.entities.User;
 import com.zobayer.stock.util.globals.UserStatus;

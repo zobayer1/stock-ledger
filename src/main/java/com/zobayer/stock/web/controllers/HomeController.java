@@ -1,7 +1,7 @@
 package com.zobayer.stock.web.controllers;
 
 import com.zobayer.stock.core.services.LedgerService;
-import com.zobayer.stock.security.AccountUserDetails;
+import com.zobayer.stock.core.security.AccountUserDetails;
 import com.zobayer.stock.web.dto.LedgerDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
