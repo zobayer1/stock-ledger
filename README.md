@@ -22,17 +22,16 @@ This README documents whatever steps are necessary to get the application up and
 
 ### Setup and deployment ###
 
-* Summary of set up
 * Configuration
     * JDK 1.8 needs to be installed
     * Maven build system required
 * Dependencies
-    * Read the **dependencies** section of pom.xml file
+    * Read the `<dependencies/>` section in pom.xml file
 * Database configuration
-    * Make sure `lower_case_table_names = 1` under [mysqld] in /etc/mysql/mysql.conf.d/mysqld.cnf 
-    * To initialize the database, run the sql queries from the file: ./src/main/resources/schema/init.sql
+    * Make sure `lower_case_table_names = 1` under [mysqld] in `/etc/mysql/mysql.conf.d/mysqld.cnf`
+    * To initialize the database, run the sql queries from the file: `src/main/resources/schema/init.sql`
     * Other tables will be created on application startup automatically by Flyway
-    * To remove everything, run the queries from ./src/main/resources/schema/cleanup.sql and drop database
+    * To remove everything, run the queries from `src/main/resources/schema/cleanup.sql` and drop database
 * Deployment instructions
     * Deploy the war file to an application server that runs on JDK 1.8 like Tomcat 8
 
